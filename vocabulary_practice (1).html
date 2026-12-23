@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vocabulary Practice — Interactive Worksheet</title>
+<style>
+:root{--ink:#202638;--muted:#667085;--line:#e4e8ef;--paper:#fff;--bg:#f4f6fb;--accent:#4257c5;--soft:#eef0ff;--good:#16794b;--bad:#b54736}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}.wrap{max-width:900px;margin:0 auto;padding:28px 18px 60px}.hero{background:linear-gradient(135deg,#28366f,#5969ce);color:white;padding:30px;border-radius:22px;margin-bottom:22px}.hero h1{font-size:clamp(1.7rem,4vw,2.4rem);line-height:1.15;margin:0 0 8px}.hero p{margin:0;color:#e8eaff}.panel{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:22px;margin:18px 0;box-shadow:0 5px 20px #20263808}.panel h2{margin:0 0 5px;font-size:1.35rem}.hint{color:var(--muted);margin:0 0 16px}.bank{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 20px}.chip{background:var(--soft);color:#35449c;border:1px solid #dfe2ff;border-radius:999px;padding:5px 11px;font-size:.9rem}.q{padding:14px 0;border-top:1px solid var(--line)}.q:first-of-type{border-top:0}.sentence{margin:0 0 9px}.qnum{font-weight:750;color:var(--accent);margin-right:6px}.answer{width:100%;padding:11px 12px;border:1px solid #cbd2df;border-radius:10px;font:inherit;background:#fff;color:var(--ink)}select.answer{cursor:pointer}.answer:focus{outline:3px solid #4257c522;border-color:var(--accent)}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.btn{border:0;border-radius:10px;padding:11px 16px;font:600  .95rem system-ui;cursor:pointer}.primary{background:var(--accent);color:white}.secondary{background:#edf0f6;color:var(--ink)}.feedback{margin-top:14px;padding:12px 14px;border-radius:10px;background:#f1f3f8;color:var(--ink);display:none}.feedback.show{display:block}.score{font-weight:750}.correct{border-color:#39a879!important;background:#f2fbf6!important}.incorrect{border-color:#d97766!important;background:#fff7f5!important}.options{display:grid;gap:8px}.option{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:10px}.option input{margin-top:6px;accent-color:var(--accent)}.sample{background:#f7f8fc;border-left:3px solid var(--accent);padding:11px 13px;border-radius:0 9px 9px 0;margin-top:9px}.sample strong{display:block;font-size:.82rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-bottom:3px}.note{font-size:.92rem;color:var(--muted)}.footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:25px}
+@media(min-width:650px){.qrow{display:grid;grid-template-columns:1fr  minmax(230px, .75fr);gap:18px;align-items:center}.qrow .sentence{margin:0}}
+</style>
+</head>
+<body><main class="wrap">
+<header class="hero"><h1>Vocabulary Practice</h1><p>Three interactive activities · Type your own answers or choose an option · Check your work when you’re ready</p></header>
+<section class="panel" id="task1"><h2>1. Complete the sentences</h2><p class="hint">Choose a phrase from the vocabulary bank or type your own answer. Use each item once.</p>
+<div class="bank"><span class="chip">amalgamate</span><span class="chip">aerate</span><span class="chip">bring out the flavours</span><span class="chip">take on</span><span class="chip">split</span><span class="chip">a hint of</span><span class="chip">decadent</span><span class="chip">take … to another level</span><span class="chip">richness</span><span class="chip">lift up</span></div>
+<div id="t1qs"></div><div class="actions"><button class="btn primary" onclick="checkTask1()">Check answers</button><button class="btn secondary" onclick="resetTask('t1qs','t1feedback')">Clear answers</button></div><div class="feedback" id="t1feedback" aria-live="polite"></div>
+<p class="note">Note: “lift up” is needed for sentence 7, although it was missing from the vocabulary bank you supplied. It has been added above so that every gap has an answer.</p></section>
+<section class="panel" id="task2"><h2>2. Choose the correct option</h2><p class="hint">Select one answer for each question.</p><div id="t2qs"></div><div class="actions"><button class="btn primary" onclick="checkTask2()">Check answers</button><button class="btn secondary" onclick="resetTask('t2qs','t2feedback')">Clear answers</button></div><div class="feedback" id="t2feedback" aria-live="polite"></div></section>
+<section class="panel" id="task3"><h2>3. Rewrite the sentences</h2><p class="hint">Rewrite each sentence using the word or phrase in brackets. Keep the original meaning as closely as possible.</p><p class="note"><strong>More than one answer is possible.</strong> The suggested answers below are examples; other grammatically correct rewrites that preserve the original meaning should also be accepted.</p><div id="t3qs"></div><div class="actions"><button class="btn secondary" onclick="toggleSamples()" id="sampleBtn">Show suggested answers</button><button class="btn secondary" onclick="resetTask('t3qs')">Clear my answers</button></div></section>
+<p class="footer">Your answers stay in this page. Nothing is submitted or sent anywhere.</p>
+</main>
+<script>
+const task1=[
+['The director used subtle lighting and sound effects to ______ the atmosphere of the film ______.','take the atmosphere of the film to another level'],
+['The two departments were asked to ______ their resources into a single research unit.','amalgamate'],
+['Be careful not to ______ the sauce by heating it too quickly.','split'],
+['The chef added a little lemon zest to ______ of the chocolate.','bring out the flavours'],
+['Whisking the mixture thoroughly helps to ______ it, making the final texture lighter.','aerate'],
+['The old building began to ______ a completely different character after its renovation.','take on'],
+['The combination of spices really helped to ______ in the dish.','lift up'],
+['The hotel’s new spa offers a rather ______ experience, with private pools and personalised treatments.','decadent'],
+['The deep colours and intricate details add ______ to the painting.','richness']
+];
+const task2=[
+['The aim of the project is to ______ the expertise of several research teams.',['A) amalgamate','B) aerate','C) split'],'A'],
+['A little fresh ginger can ______ the flavour of an otherwise simple soup.',['A) take on','B) lift up','C) split'],'B'],
+['If a sauce ______, it separates into different components.',['A) aerates','B) amalgamates','C) splits'],'C'],
+['The hotel has become famous for its ______ interiors and extravagant service.',['A) decadent','B) approachable','C) aerated'],'A'],
+['There was ______ uncertainty in her voice, although she sounded confident.',['A) a richness of','B) a hint of','C) a decadent'],'B'],
+['The company hopes to ______ several smaller initiatives into one coherent strategy.',['A) amalgamate','B) split','C) aerate'],'A'],
+['The velvet curtains and dark wooden furniture give the room a sense of ______.',['A) aeration','B) richness','C) amalgamation'],'B']
+];
+const task3=[
+['The organisation combined its regional offices into one central structure.','amalgamate','The organisation amalgamated its regional offices into one central structure.'],
+['The sauce separated because it was heated too quickly.','split','The sauce split because it was heated too quickly.'],
+['The final presentation was considerably improved by the use of original photographs.','take … to another level','The use of original photographs took the final presentation to another level.'],
+['Her voice suggested a very slight trace of irritation.','a hint of','There was a hint of irritation in her voice.'],
+['The room felt luxurious, almost excessively so.','decadent','The room had a decadent feel to it.'],
+['The mixture needs to be whisked so that air is incorporated into it.','aerate','The mixture needs to be whisked to aerate it.'],
+['The dark colour and texture give the painting depth and intensity.','richness','The painting’s richness comes from its dark colour and texture.'],
+['After several years, the town began to acquire a distinctly cosmopolitan character.','take on','The town began to take on a distinctly cosmopolitan character.'],
+['The addition of fresh herbs makes the flavours more noticeable.','lift up','Fresh herbs help to lift up the flavours.']
+];
+function el(tag,cls,html){const x=document.createElement(tag);if(cls)x.className=cls;if(html!==undefined)x.innerHTML=html;return x}
+function build(){
+ const a=document.getElementById('t1qs');task1.forEach((q,i)=>{let d=el('div','q qrow');d.innerHTML=`<p class="sentence"><span class="qnum">${i+1}.</span>${q[0]}</p><input class="answer" aria-label="Task 1 answer ${i+1}" placeholder="Type your answer…" data-answer="${q[1]}">`;a.append(d)});
+ const b=document.getElementById('t2qs');task2.forEach((q,i)=>{let d=el('div','q');d.append(el('p','sentence',`<span class="qnum">${i+1}.</span>${q[0]}`));let opts=el('div','options');q[1].forEach((v,j)=>{let lab=el('label','option',`<input type="radio" name="t2_${i}" value="${'ABC'[j]}"><span>${v}</span>`);opts.append(lab)});d.append(opts);b.append(d)});
+ const c=document.getElementById('t3qs');task3.forEach((q,i)=>{let d=el('div','q');d.innerHTML=`<p class="sentence"><span class="qnum">${i+1}.</span>${q[0]} <strong>(${q[1]})</strong></p><textarea class="answer" rows="2" placeholder="Write your sentence here…" aria-label="Your rewrite for question ${i+1}"></textarea><div class="sample" hidden><strong>Suggested answer</strong>${q[2]}</div>`;c.append(d)});
+}
+function normalize(s){return s.toLowerCase().replace(/[.…]/g,' ').replace(/[^a-z\s]/g,' ').replace(/\s+/g,' ').trim()}
+function checkTask1(){let inputs=[...document.querySelectorAll('#t1qs input')],n=0;inputs.forEach((x,i)=>{let ok=normalize(x.value).includes(normalize(task1[i][1]));x.classList.toggle('correct',ok);x.classList.toggle('incorrect',!ok);if(ok)n++});show('t1feedback',`<span class="score">${n} / ${inputs.length} matched the suggested answers.</span> Answers are checked against the key phrase; equivalent wording may also be correct.`)}
+function checkTask2(){let n=0;task2.forEach((q,i)=>{let chosen=document.querySelector(`input[name="t2_${i}"]:checked`);document.querySelectorAll(`input[name="t2_${i}"]`).forEach(x=>x.parentElement.style.borderColor='');if(chosen&&chosen.value===q[2]){n++;chosen.parentElement.style.borderColor='#39a879'}else if(chosen)chosen.parentElement.style.borderColor='#d97766'});show('t2feedback',`<span class="score">${n} / ${task2.length} correct.</span> Answer key: ${task2.map((q,i)=>(i+1)+'. '+q[2]).join(' · ')}`)}
+function show(id,msg){let x=document.getElementById(id);x.innerHTML=msg;x.classList.add('show')}
+function resetTask(id,feedback){document.querySelectorAll('#'+id+' input, #'+id+' textarea').forEach(x=>{x.value='';x.checked=false;x.classList.remove('correct','incorrect')});if(feedback){let f=document.getElementById(feedback);f.classList.remove('show');f.innerHTML=''}}
+function toggleSamples(){let boxes=document.querySelectorAll('#t3qs .sample'),showing=boxes[0].hidden;boxes.forEach(x=>x.hidden=!showing);document.getElementById('sampleBtn').textContent=showing?'Hide suggested answers':'Show suggested answers'}
+build();
+</script></body></html>
